@@ -1,0 +1,28 @@
+{% assign share_url = page.url | absolute_url | url_encode %}
+{% assign share_title = page.title | url_encode %}
+<div class="share-bar" aria-label="Share this piece">
+  <span class="share-label">Share this reflection</span>
+  <div class="share-actions">
+    <a
+      class="share-link"
+      href="https://bsky.app/intent/compose?text={{ share_title }}%20{{ share_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >Bluesky</a>
+    <a
+      class="share-link"
+      href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >LinkedIn</a>
+    <a
+      class="share-link"
+      href="mailto:?subject={{ share_title }}&amp;body=Thought%20you%20might%20appreciate%20this%20piece%20from%20Solo%20Travel%20Society:%20{{ share_url }}"
+    >Email</a>
+    <button
+      type="button"
+      class="share-link copy-link-btn"
+      data-copy-url="{{ page.url | absolute_url }}"
+    >Copy link</button>
+  </div>
+</div>

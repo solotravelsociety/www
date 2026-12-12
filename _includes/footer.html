@@ -1,0 +1,59 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a href="{{ '/' | relative_url }}" class="footer-brand">
+          <img src="{{ '/assets/images/emblem.svg' | relative_url }}" alt="" width="24" height="24">
+          <span>{{ site.title }}</span>
+        </a>
+        <p class="footer-statement">
+          An independent community and editorial publication dedicated to the lived experiences, emotional realities, and quiet conversations of traveling alone.
+        </p>
+        <p class="footer-sister">
+          A sister project to <a href="{{ site.sister_project.url }}" rel="noopener noreferrer">{{ site.sister_project.name }}</a>, which provides practical solo travel research, reference guides, and planning tools.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Publication</h2>
+        <ul class="footer-links">
+          {% for item in site.data.navigation.footer_sections %}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">The Society</h2>
+        <ul class="footer-links">
+          {% for item in site.data.navigation.footer_editorial %}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Connect &amp; Feeds</h2>
+        <ul class="footer-links">
+          {% for social in site.social %}
+            <li>
+              <a href="{% if social.url contains 'http' %}{{ social.url }}{% else %}{{ social.url | relative_url }}{% endif %}" {% if social.url contains 'http' %}rel="noopener noreferrer"{% endif %}>
+                {{ social.name }}
+              </a>
+            </li>
+          {% endfor %}
+          {% for meta in site.data.navigation.footer_meta %}
+            {% unless meta.url == "/feed.xml" %}
+              <li><a href="{{ meta.url | relative_url }}">{{ meta.title }}</a></li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved by individual contributors and the Society.</p>
+      <p class="footer-colophon">Published independently at solotravelsociety.com</p>
+    </div>
+  </div>
+</footer>

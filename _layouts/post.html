@@ -1,0 +1,100 @@
+---
+layout: default
+---
+<article class="article-wrapper blog-post-article">
+  <header class="article-header">
+    <div class="container container-reading">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        {% if page.categories and page.categories.size > 0 %}
+          <span aria-hidden="true">/</span>
+          <span>{{ page.categories | first }}</span>
+        {% endif %}
+      </nav>
+
+      <div class="article-meta-top">
+        {% if page.categories and page.categories.size > 0 %}
+          <span class="entry-kicker">{{ page.categories | first }}</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+        {% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span>{% include reading-time.html content=content %}</span>
+      </div>
+
+      <h1 class="article-title">{{ page.title }}</h1>
+
+      {% if page.excerpt %}
+        <p class="article-standfirst">{{ page.excerpt | strip_html }}</p>
+      {% endif %}
+
+      <div class="article-byline">
+        <span class="byline-author">By <strong>{{ page.author | default: "Editorial Desk" }}</strong></span>
+      </div>
+    </div>
+
+    {% if page.image %}
+      <figure class="article-featured-figure container">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
+        {% if page.image_caption %}
+          <figcaption>{{ page.image_caption }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+  </header>
+
+  <div class="article-body">
+    <div class="container container-reading prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <footer class="article-footer">
+    <div class="container container-reading">
+      {% if page.tags and page.tags.size > 0 %}
+        <div class="article-tags-row">
+          <span class="meta-block-label">Filed Under</span>
+          <div class="entry-tags">
+            {% for tag in page.tags %}
+              <span class="tag-pill">#{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% include share-links.html %}
+
+      {% if page.previous or page.next %}
+        <nav class="article-pagination" aria-label="Blog post navigation">
+          <div class="pagination-prev">
+            {% if page.previous %}
+              <span class="pagination-dir">&larr; Older Post</span>
+              <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
+            {% endif %}
+          </div>
+          <div class="pagination-next">
+            {% if page.next %}
+              <span class="pagination-dir">Newer Post &rarr;</span>
+              <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
+            {% endif %}
+          </div>
+        </nav>
+      {% endif %}
+
+      {% if site.related_posts.size > 0 %}
+        <section class="related-section" aria-labelledby="related-posts-heading">
+          <h3 id="related-posts-heading">More from the Society Blog</h3>
+          <div class="related-grid">
+            {% for rel in site.related_posts limit: 2 %}
+              <article class="related-item">
+                <span class="entry-kicker">{{ rel.categories | first | default: "Journal" }}</span>
+                <h4><a href="{{ rel.url | relative_url }}">{{ rel.title }}</a></h4>
+                <p>{{ rel.excerpt | strip_html | truncatewords: 22 }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </footer>
+</article>

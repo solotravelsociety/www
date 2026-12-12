@@ -1,0 +1,71 @@
+---
+layout: default
+title: "Blog Archive"
+description: "Complete chronological, category, and tag archive of Solo Travel Society blog posts."
+permalink: /blog/archive/
+---
+<header class="page-header">
+  <div class="container container-reading">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <span aria-hidden="true">/</span>
+      <span>Archive</span>
+    </nav>
+    <p class="eyebrow">Complete Index</p>
+    <h1 class="page-title">Blog Archive</h1>
+    <p class="page-lead">
+      Every post published on the Solo Travel Society blog, organized chronologically and by category.
+    </p>
+  </div>
+</header>
+
+<section class="section-content">
+  <div class="container container-reading">
+    <h2>Chronological Archive</h2>
+    <ul class="archive-list">
+      {% for post in site.posts %}
+        <li class="archive-item">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% if post.categories.size > 0 %}
+            <span class="archive-cat">{{ post.categories | first }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    <hr class="section-rule">
+
+    <h2>By Category</h2>
+    {% for category in site.categories %}
+      <div class="archive-group" id="cat-{{ category[0] | slugify }}">
+        <h3>{{ category[0] }} <span class="count-inline">({{ category[1].size }})</span></h3>
+        <ul class="archive-list">
+          {% for post in category[1] %}
+            <li class="archive-item">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+
+    <hr class="section-rule">
+
+    <h2>By Tag</h2>
+    {% for tag in site.tags %}
+      <div class="archive-group" id="tag-{{ tag[0] | slugify }}">
+        <h3>#{{ tag[0] }} <span class="count-inline">({{ tag[1].size }})</span></h3>
+        <ul class="archive-list">
+          {% for post in tag[1] %}
+            <li class="archive-item">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</section>

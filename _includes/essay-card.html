@@ -1,0 +1,32 @@
+{% assign item = include.essay %}
+<article class="editorial-entry{% if include.featured %} is-featured{% endif %}">
+  <div class="entry-meta">
+    <span class="entry-kicker">{{ item.format_label | default: "Essay" }}</span>
+    <span class="meta-sep" aria-hidden="true">&middot;</span>
+    <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%B %-d, %Y" }}</time>
+    <span class="meta-sep" aria-hidden="true">&middot;</span>
+    <span>{% include reading-time.html content=item.content %}</span>
+  </div>
+
+  <h3 class="entry-title">
+    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+  </h3>
+
+  {% if item.excerpt %}
+    <p class="entry-excerpt">{{ item.excerpt | strip_html | truncatewords: 36 }}</p>
+  {% endif %}
+
+  <div class="entry-footer">
+    <span class="entry-author">By {{ item.author | default: "Editorial Desk" }}</span>
+    {% if item.themes and item.themes.size > 0 %}
+      <div class="entry-themes">
+        {% for theme_slug in item.themes %}
+          {% assign matched_theme = site.themes | where: "slug", theme_slug | first %}
+          {% if matched_theme %}
+            <a href="{{ matched_theme.url | relative_url }}" class="theme-pill">{{ matched_theme.title }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</article>

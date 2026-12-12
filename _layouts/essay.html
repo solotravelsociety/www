@@ -1,0 +1,145 @@
+---
+layout: default
+---
+<article class="article-wrapper essay-article">
+  <header class="article-header">
+    <div class="container container-reading">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/essays/' | relative_url }}">Essays &amp; Letters</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ page.format_label | default: "Essay" }}</span>
+      </nav>
+
+      <div class="article-meta-top">
+        <span class="entry-kicker">{{ page.format_label | default: "Essay" }}</span>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span>{% include reading-time.html content=content %}</span>
+      </div>
+
+      <h1 class="article-title">{{ page.title }}</h1>
+
+      {% if page.excerpt %}
+        <p class="article-standfirst">{{ page.excerpt | strip_html }}</p>
+      {% endif %}
+
+      <div class="article-byline">
+        <span class="byline-author">By <strong>{{ page.author | default: "Editorial Desk" }}</strong></span>
+        {% if page.author_note %}
+          <span class="byline-note">{{ page.author_note }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if page.image %}
+      <figure class="article-featured-figure container">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
+        {% if page.image_caption %}
+          <figcaption>{{ page.image_caption }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+  </header>
+
+  <div class="article-body">
+    <div class="container container-reading prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <footer class="article-footer">
+    <div class="container container-reading">
+      {% if page.themes and page.themes.size > 0 %}
+        <div class="article-themes-box">
+          <span class="meta-block-label">Related Themes &amp; Realities</span>
+          <div class="theme-pills-list">
+            {% for theme_slug in page.themes %}
+              {% assign matched_theme = site.themes | where: "slug", theme_slug | first %}
+              {% if matched_theme %}
+                <a href="{{ matched_theme.url | relative_url }}" class="theme-pill">{{ matched_theme.title }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% if page.project %}
+        {% assign matched_project = site.projects | where: "slug", page.project | first %}
+        {% if matched_project %}
+          <div class="article-project-callout">
+            <span class="meta-block-label">Part of Community Project</span>
+            <p><a href="{{ matched_project.url | relative_url }}">{{ matched_project.title }}</a> — {{ matched_project.central_question }}</p>
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {% include share-links.html %}
+
+      {% assign sorted_essays = site.essays | sort: "date" %}
+      {% assign prev_essay = nil %}
+      {% assign next_essay = nil %}
+      {% for item in sorted_essays %}
+        {% if item.url == page.url %}
+          {% assign prev_index = forloop.index0 | minus: 1 %}
+          {% assign next_index = forloop.index0 | plus: 1 %}
+          {% if prev_index >= 0 %}
+            {% assign prev_essay = sorted_essays[prev_index] %}
+          {% endif %}
+          {% if next_index < sorted_essays.size %}
+            {% assign next_essay = sorted_essays[next_index] %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% if prev_essay or next_essay %}
+        <nav class="article-pagination" aria-label="Essay navigation">
+          <div class="pagination-prev">
+            {% if prev_essay %}
+              <span class="pagination-dir">&larr; Previous Piece</span>
+              <a href="{{ prev_essay.url | relative_url }}">{{ prev_essay.title }}</a>
+            {% endif %}
+          </div>
+          <div class="pagination-next">
+            {% if next_essay %}
+              <span class="pagination-dir">Next Piece &rarr;</span>
+              <a href="{{ next_essay.url | relative_url }}">{{ next_essay.title }}</a>
+            {% endif %}
+          </div>
+        </nav>
+      {% endif %}
+
+      <!-- Related Essays by Shared Theme -->
+      {% assign related_count = 0 %}
+      {% capture related_markup %}
+        {% for candidate in sorted_essays reversed %}
+          {% if candidate.url != page.url and related_count < 2 %}
+            {% assign shares_theme = false %}
+            {% for t in page.themes %}
+              {% if candidate.themes contains t %}
+                {% assign shares_theme = true %}
+              {% endif %}
+            {% endfor %}
+            {% if shares_theme %}
+              {% assign related_count = related_count | plus: 1 %}
+              <article class="related-item">
+                <span class="entry-kicker">{{ candidate.format_label | default: "Essay" }}</span>
+                <h4><a href="{{ candidate.url | relative_url }}">{{ candidate.title }}</a></h4>
+                <p>{{ candidate.excerpt | strip_html | truncatewords: 24 }}</p>
+              </article>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+
+      {% if related_count > 0 %}
+        <section class="related-section" aria-labelledby="related-essays-heading">
+          <h3 id="related-essays-heading">Further Reading in Similar Themes</h3>
+          <div class="related-grid">
+            {{ related_markup }}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </footer>
+</article>

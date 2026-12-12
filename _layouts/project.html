@@ -1,0 +1,73 @@
+---
+layout: default
+---
+<article class="project-page-wrapper">
+  <header class="page-header project-header">
+    <div class="container container-reading">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/community-projects/' | relative_url }}">Community Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>Project</span>
+      </nav>
+
+      <div class="project-status-row">
+        <span class="status-badge status-{{ page.status | downcase }}">{{ page.status | capitalize }}</span>
+        {% if page.initiated %}
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span class="project-date">Initiated {{ page.initiated }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="page-title">{{ page.title }}</h1>
+
+      {% if page.central_question %}
+        <blockquote class="project-central-question">
+          <span class="question-label">Central Question</span>
+          <p>{{ page.central_question }}</p>
+        </blockquote>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="project-body">
+    <div class="container container-reading prose">
+      {{ content }}
+    </div>
+  </div>
+
+  {% assign project_essays = site.essays | where: "project", page.slug | sort: "date" | reverse %}
+  <section class="project-contributions" aria-labelledby="project-contributions-heading">
+    <div class="container container-reading">
+      <div class="section-divider-header">
+        <h2 id="project-contributions-heading">Related Essays &amp; Contributions</h2>
+      </div>
+
+      {% if project_essays.size > 0 %}
+        <div class="theme-essays-list">
+          {% for essay in project_essays %}
+            {% include essay-card.html essay=essay %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state-box">
+          <h3>Reflections for this project are currently being gathered.</h3>
+          <p>
+            Contributions to this inquiry are published as essays and letters as they arrive from readers and members of the Society.
+          </p>
+        </div>
+      {% endif %}
+
+      {% if page.participation_note %}
+        <div class="participation-callout">
+          <h3>How to Participate</h3>
+          <p>{{ page.participation_note }}</p>
+          <a href="{{ '/about/contribute/' | relative_url }}" class="btn btn-secondary">Read Contribution Guidelines</a>
+        </div>
+      {% endif %}
+
+      <div class="back-link-row">
+        <a href="{{ '/community-projects/' | relative_url }}" class="text-link">&larr; Back to Community Projects</a>
+      </div>
+    </div>
+  </section>
+</article>

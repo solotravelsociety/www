@@ -1,0 +1,56 @@
+---
+layout: default
+---
+<article class="theme-page-wrapper">
+  <header class="page-header theme-header">
+    <div class="container container-reading">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/themes/' | relative_url }}">Themes &amp; Realities</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ page.title }}</span>
+      </nav>
+      <p class="eyebrow">Themes &amp; Realities</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if page.subtitle %}
+        <p class="page-lead">{{ page.subtitle }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="theme-body">
+    <div class="container container-reading prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <section class="theme-essays-section" aria-labelledby="theme-essays-heading">
+    <div class="container container-reading">
+      <div class="section-divider-header">
+        <h2 id="theme-essays-heading">Essays in This Theme</h2>
+        <p>Personal reflections, letters, and long-form writing exploring {{ page.title | downcase }} in solo travel.</p>
+      </div>
+
+      {% assign matching_essays = site.essays | where_exp: "essay", "essay.themes contains page.slug" | sort: "date" | reverse %}
+
+      {% if matching_essays.size > 0 %}
+        <div class="theme-essays-list">
+          {% for essay in matching_essays %}
+            {% include essay-card.html essay=essay %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state-box">
+          <h3>No essays have been gathered under {{ page.title }} yet.</h3>
+          <p>
+            Our editorial archive grows deliberately rather than on a fixed schedule. If you have lived experience with {{ page.title | downcase }} while traveling alone and would like to write about it, we welcome thoughtful contributions.
+          </p>
+          <a href="{{ '/about/contribute/' | relative_url }}" class="text-link">Learn how to share a reflection &rarr;</a>
+        </div>
+      {% endif %}
+
+      <div class="back-link-row">
+        <a href="{{ '/themes/' | relative_url }}" class="text-link">&larr; Return to Themes &amp; Realities</a>
+      </div>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,28 @@
+{% assign post = include.post %}
+<article class="post-entry">
+  <div class="entry-meta">
+    {% if post.categories and post.categories.size > 0 %}
+      <span class="entry-kicker">{{ post.categories | first }}</span>
+      <span class="meta-sep" aria-hidden="true">&middot;</span>
+    {% endif %}
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+    <span class="meta-sep" aria-hidden="true">&middot;</span>
+    <span>{% include reading-time.html content=post.content %}</span>
+  </div>
+
+  <h3 class="entry-title">
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </h3>
+
+  {% if post.excerpt %}
+    <p class="entry-excerpt">{{ post.excerpt | strip_html | truncatewords: 34 }}</p>
+  {% endif %}
+
+  {% if post.tags and post.tags.size > 0 %}
+    <div class="entry-tags">
+      {% for tag in post.tags %}
+        <span class="tag-label">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+</article>

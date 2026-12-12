@@ -1,0 +1,48 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <div class="site-brand">
+      <a href="{{ '/' | relative_url }}" class="brand-link" aria-label="{{ site.title }} Home">
+        <img src="{{ '/assets/images/emblem.svg' | relative_url }}" alt="" class="brand-emblem" width="28" height="28">
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+    </div>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="nav-toggle-label">Menu</span>
+      <span class="nav-toggle-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <nav id="primary-navigation" class="site-nav" aria-label="Primary Navigation">
+      <ul class="nav-list">
+        {% for item in site.data.navigation.main %}
+          {% assign is_active = false %}
+          {% if item.url == "/" and page.url == "/" %}
+            {% assign is_active = true %}
+          {% elsif item.url != "/" and page.url contains item.url %}
+            {% assign is_active = true %}
+          {% endif %}
+          <li class="nav-item">
+            <a
+              href="{{ item.url | relative_url }}"
+              class="nav-link{% if is_active %} is-active{% endif %}"
+              {% if is_active %}aria-current="page"{% endif %}
+            >
+              {{ item.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

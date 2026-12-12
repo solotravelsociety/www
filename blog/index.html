@@ -1,0 +1,109 @@
+---
+layout: default
+title: "Society Blog"
+description: "Announcements, editorial updates, project dispatches, and ongoing notes from Solo Travel Society."
+---
+<header class="page-header">
+  <div class="container">
+    <div class="blog-header-flex">
+      <div>
+        <p class="eyebrow">Dispatches &amp; Editorial Notes</p>
+        <h1 class="page-title">Society Blog</h1>
+        <p class="page-lead">
+          Announcements, project updates, editorial notes, and ongoing conversations from Solo Travel Society. For long-form reflective pieces, visit <a href="{{ '/essays/' | relative_url }}">Essays &amp; Letters</a>.
+        </p>
+      </div>
+      <div class="blog-header-links">
+        <a href="{{ '/blog/archive/' | relative_url }}" class="text-link">Complete Archive &rarr;</a>
+        <a href="{{ '/feed.xml' | relative_url }}" class="text-link">RSS Feed &rarr;</a>
+      </div>
+    </div>
+
+    <div class="blog-search-box" role="search">
+      <label for="blog-search-input" class="visually-hidden">Search blog posts and essays</label>
+      <input
+        type="search"
+        id="blog-search-input"
+        class="search-input"
+        placeholder="Search posts by keyword, topic, or tag..."
+        autocomplete="off"
+      >
+      <div id="blog-search-results" class="search-results-panel" hidden></div>
+    </div>
+  </div>
+</header>
+
+<section class="section-content">
+  <div class="container">
+    {% assign featured_posts = site.posts | where: "featured", true %}
+    {% if paginator.page == 1 and featured_posts.size > 0 %}
+      <div class="featured-post-banner">
+        {% assign lead_post = featured_posts | first %}
+        <span class="entry-kicker">Featured Dispatch &middot; {{ lead_post.date | date: "%B %-d, %Y" }}</span>
+        <h2><a href="{{ lead_post.url | relative_url }}">{{ lead_post.title }}</a></h2>
+        <p>{{ lead_post.excerpt | strip_html | truncatewords: 42 }}</p>
+        <a href="{{ lead_post.url | relative_url }}" class="text-link">Read full post &rarr;</a>
+      </div>
+    {% endif %}
+
+    <div class="blog-layout-grid">
+      <div class="blog-main-column">
+        {% assign posts_list = paginator.posts | default: site.posts %}
+        <div class="posts-stream">
+          {% for post in posts_list %}
+            {% include post-card.html post=post %}
+          {% endfor %}
+        </div>
+
+        {% if paginator.total_pages > 1 %}
+          <nav class="blog-pagination" aria-label="Blog pagination">
+            {% if paginator.previous_page %}
+              <a href="{{ paginator.previous_page_path | relative_url }}" class="btn btn-secondary">&larr; Newer Posts</a>
+            {% else %}
+              <span></span>
+            {% endif %}
+
+            <span class="page-indicator">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+
+            {% if paginator.next_page %}
+              <a href="{{ paginator.next_page_path | relative_url }}" class="btn btn-secondary">Older Posts &rarr;</a>
+            {% else %}
+              <span></span>
+            {% endif %}
+          </nav>
+        {% endif %}
+      </div>
+
+      <aside class="blog-sidebar" aria-label="Blog categories and tags">
+        <div class="sidebar-block">
+          <h3>Categories</h3>
+          <ul class="sidebar-list">
+            {% for category in site.categories %}
+              <li>
+                <a href="{{ '/blog/archive/' | relative_url }}#cat-{{ category[0] | slugify }}">
+                  <span>{{ category[0] }}</span>
+                  <span class="count-num">{{ category[1].size }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Topics &amp; Tags</h3>
+          <div class="tag-cloud">
+            {% for tag in site.tags %}
+              <a href="{{ '/blog/archive/' | relative_url }}#tag-{{ tag[0] | slugify }}" class="tag-pill">#{{ tag[0] }}</a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Subscribe</h3>
+          <p class="sidebar-note">Follow new dispatches and essays without algorithms via our standard Atom/RSS feed.</p>
+          <a href="{{ '/feed.xml' | relative_url }}" class="text-link">Subscribe via RSS &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

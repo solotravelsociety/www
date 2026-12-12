@@ -1,0 +1,44 @@
+---
+layout: default
+title: "Community Projects"
+description: "Collaborative writing experiments, shared questions, and open-ended reflections emerging from the experiences of solo travelers."
+permalink: /community-projects/
+---
+<header class="page-header">
+  <div class="container container-reading">
+    <p class="eyebrow">Collaborative Inquiries</p>
+    <h1 class="page-title">Community Projects</h1>
+    <p class="page-lead">
+      Open-ended writing experiments, shared questions, and collective reflections that emerge from the lived experiences of solo travelers.
+    </p>
+  </div>
+</header>
+
+<section class="section-content">
+  <div class="container container-reading prose">
+    <p>
+      Community Projects are not software tools, travel challenges, or commercial programs. They are shared editorial inquiries—specific questions and prompts that invite solo travelers to examine moments they might otherwise keep to themselves.
+    </p>
+    <p>
+      Some projects remain open indefinitely as living archives; others gather responses around a focused season of reflection before closing into a permanent collection. Anyone who has traveled alone—or is preparing to—is welcome to read along or contribute a written response.
+    </p>
+  </div>
+
+  <div class="container projects-catalog">
+    {% assign ordered_projects = site.projects | sort: "order" %}
+    {% for project in ordered_projects %}
+      <article class="project-card-editorial">
+        <div class="project-card-top">
+          <span class="status-badge status-{{ project.status | downcase }}">{{ project.status | capitalize }}</span>
+          {% if project.initiated %}
+            <span class="project-initiated">Initiated {{ project.initiated }}</span>
+          {% endif %}
+        </div>
+        <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+        <p class="project-question-lead">&ldquo;{{ project.central_question }}&rdquo;</p>
+        <p class="project-excerpt">{{ project.summary }}</p>
+        <a href="{{ project.url | relative_url }}" class="text-link">Read project &amp; responses &rarr;</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>

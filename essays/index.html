@@ -1,0 +1,48 @@
+---
+layout: default
+title: "Essays & Letters"
+description: "Long-form personal essays, open letters, guest contributions, and community perspectives on the lived experience of traveling alone."
+permalink: /essays/
+---
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow">Editorial Archive</p>
+    <h1 class="page-title">Essays &amp; Letters</h1>
+    <p class="page-lead">
+      Long-form essays, open letters, and personal reflections exploring the emotional, psychological, and human terrain of traveling alone.
+    </p>
+  </div>
+</header>
+
+<section class="section-filter-bar" aria-label="Filter essays by format">
+  <div class="container">
+    <div class="filter-controls" data-filter-group="essays">
+      <button type="button" class="filter-btn is-active" data-filter="all">All Writing</button>
+      <button type="button" class="filter-btn" data-filter="Essay">Essays</button>
+      <button type="button" class="filter-btn" data-filter="Open Letter">Open Letters</button>
+      <button type="button" class="filter-btn" data-filter="Personal Reflection">Personal Reflections</button>
+      <button type="button" class="filter-btn" data-filter="Guest Contribution">Guest Contributions</button>
+    </div>
+  </div>
+</section>
+
+<section class="section-content">
+  <div class="container">
+    {% assign all_essays = site.essays | sort: "date" | reverse %}
+    <div class="editorial-list" id="essays-list">
+      {% for essay in all_essays %}
+        <div class="filterable-item" data-format="{{ essay.format_label | default: 'Essay' }}">
+          {% include essay-card.html essay=essay %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="contribute-banner">
+      <div>
+        <h2>Have a story or letter to add to this archive?</h2>
+        <p>We welcome thoughtful personal essays, open letters, and guest perspectives grounded in lived experience.</p>
+      </div>
+      <a href="{{ '/about/contribute/' | relative_url }}" class="btn btn-secondary">Contribution Guidelines</a>
+    </div>
+  </div>
+</section>

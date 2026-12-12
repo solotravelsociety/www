@@ -1,0 +1,103 @@
+# Solo Travel Society — Jekyll Configuration
+title: "Solo Travel Society"
+tagline: "A community built around the experience of traveling alone."
+description: >-
+  Solo Travel Society is an independent community and editorial space dedicated to
+  the lived experiences, emotional realities, and shared perspectives of traveling alone.
+url: "https://solotravelsociety.com"
+baseurl: ""
+lang: "en"
+
+# Editorial & Sister Project Metadata
+editorial_email: "editorial@solotravelsociety.com"
+sister_project:
+  name: "SoloTraveler.org"
+  url: "https://solotraveler.org"
+  description: "Practical solo travel information, research, reference materials, and planning tools."
+
+# Social Channels
+social:
+  - name: "Bluesky"
+    handle: "@solotravelsociety.com"
+    url: "https://bsky.app/profile/solotravelsociety.com"
+  - name: "Mastodon"
+    handle: "@society@solotravelsociety.com"
+    url: "https://mastodon.social"
+  - name: "RSS Feed"
+    handle: "Atom / RSS"
+    url: "/feed.xml"
+
+# Collections
+collections:
+  essays:
+    output: true
+    permalink: /essays/:slug/
+  themes:
+    output: true
+    permalink: /themes/:slug/
+  projects:
+    output: true
+    permalink: /community-projects/:slug/
+
+# Blog Configuration
+permalink: /blog/:year/:month/:day/:slug/
+paginate: 6
+paginate_path: "/blog/page/:num/"
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Editorial Desk"
+  - scope:
+      path: ""
+      type: "essays"
+    values:
+      layout: "essay"
+      format_label: "Essay"
+  - scope:
+      path: ""
+      type: "themes"
+    values:
+      layout: "theme"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+  - scope:
+      path: ""
+    values:
+      layout: "page"
+
+# Build & Plugins
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  smart_quotes: ["lsquo", "rsquo", "ldquo", "rdquo"]
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-paginate
+
+# Feed Settings
+feed:
+  path: feed.xml
+  posts_limit: 20
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
+  - .bundle/
+  - .sass-cache/
+  - .jekyll-cache/
+  - node_modules/

@@ -1,0 +1,159 @@
+---
+layout: default
+---
+<section class="hero-section">
+  <div class="container container-narrow">
+    <p class="eyebrow">Independent Community &amp; Editorial Publication</p>
+    <h1 class="hero-title">Solo travel is more than going somewhere alone.</h1>
+    <p class="hero-lead">
+      Solo Travel Society is a space for the experiences, perspectives, and realities that shape traveling alone. Explore personal stories, thoughtful essays, shared questions, and the many ways solo travel becomes part of people's lives.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ '/about/' | relative_url }}" class="btn btn-primary">Explore the Society</a>
+      <a href="{{ '/essays/' | relative_url }}" class="btn btn-secondary">Read the Essays</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-section section-intro">
+  <div class="container">
+    <div class="split-intro">
+      <div class="split-intro-lead">
+        <p class="section-label">Why the Society Exists</p>
+        <h2>A community built around the experience of traveling alone.</h2>
+      </div>
+      <div class="split-intro-body">
+        <p>
+          Most conversations about solo travel revolve around logistics: where to go, how to pack, what to book, and how to stay safe. Those details matter, yet they rarely capture what happens internally when you step away from familiar routines and navigate the world on your own terms.
+        </p>
+        <p>
+          Solo Travel Society exists for the quieter, human dimensions of independent travel. We gather lived reflections, open letters, and ongoing conversations across three foundational convictions:
+        </p>
+        <ol class="principles-numbered">
+          <li><strong>Solo travel is more than destinations and logistics.</strong> The lasting impact often lives in solitude, observation, and self-reliance rather than an itinerary.</li>
+          <li><strong>Every solo traveler has a different experience worth exploring.</strong> Introverts, hesitant first-timers, lifelong wanderers, and slow observers each encounter solitude differently.</li>
+          <li><strong>Meaningful community can exist without everyone traveling the same way.</strong> Solidarity comes from honesty about the experience, not conformity to a single style of travel.</li>
+        </ol>
+        <p class="subtle-note">
+          Looking for destination guides, checklists, and practical research? Visit our sister project, <a href="{{ site.sister_project.url }}" rel="noopener noreferrer">{{ site.sister_project.name }}</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section section-featured-essays">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Essays &amp; Letters</p>
+        <h2>Featured Reflective Writing</h2>
+      </div>
+      <a href="{{ '/essays/' | relative_url }}" class="section-link">All essays &amp; letters &rarr;</a>
+    </div>
+
+    {% assign sorted_essays = site.essays | sort: "date" | reverse %}
+    {% assign featured_essays = sorted_essays | where: "featured", true %}
+    {% if featured_essays.size == 0 %}
+      {% assign featured_essays = sorted_essays %}
+    {% endif %}
+
+    <div class="editorial-grid">
+      {% for essay in featured_essays limit: 3 %}
+        {% include essay-card.html essay=essay featured=true %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-section section-themes-preview">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Themes &amp; Realities</p>
+        <h2>The Inner Terrain of Traveling Alone</h2>
+      </div>
+      <a href="{{ '/themes/' | relative_url }}" class="section-link">Explore all themes &rarr;</a>
+    </div>
+
+    <p class="section-intro-copy">
+      Rather than organizing writing by geography or travel style, our editorial hubs examine the psychological, emotional, and personal realities that recur across independent journeys.
+    </p>
+
+    {% assign ordered_themes = site.themes | sort: "order" %}
+    <div class="themes-strip">
+      {% for theme in ordered_themes limit: 4 %}
+        <article class="theme-preview-item">
+          <h3><a href="{{ theme.url | relative_url }}">{{ theme.title }}</a></h3>
+          <p>{{ theme.summary }}</p>
+          <a href="{{ theme.url | relative_url }}" class="text-link">Read reflection &rarr;</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-section section-projects-preview">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Community Projects</p>
+        <h2>Shared Questions &amp; Collaborative Reflections</h2>
+      </div>
+      <a href="{{ '/community-projects/' | relative_url }}" class="section-link">View all projects &rarr;</a>
+    </div>
+
+    <p class="section-intro-copy">
+      Open-ended editorial initiatives inviting solo travelers to examine recurring moments—from the hesitation before a first departure to the quiet adjustments of returning home.
+    </p>
+
+    {% assign ordered_projects = site.projects | sort: "order" %}
+    <div class="projects-list-home">
+      {% for project in ordered_projects limit: 3 %}
+        <article class="project-row">
+          <div class="project-row-meta">
+            <span class="status-badge status-{{ project.status | downcase }}">{{ project.status | capitalize }}</span>
+          </div>
+          <div class="project-row-content">
+            <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+            <p class="project-question">{{ project.central_question }}</p>
+          </div>
+          <div class="project-row-action">
+            <a href="{{ project.url | relative_url }}" class="text-link">Explore project &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-section section-latest-blog">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Society Journal &amp; Notes</p>
+        <h2>Latest Writing from the Blog</h2>
+      </div>
+      <a href="{{ '/blog/' | relative_url }}" class="section-link">Read the blog &rarr;</a>
+    </div>
+
+    <div class="posts-grid">
+      {% for post in site.posts limit: 3 %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-section section-closing">
+  <div class="container container-narrow">
+    <h2>Join a slower, more honest conversation about traveling alone.</h2>
+    <p>
+      Whether you are contemplating your first night in an unfamiliar city or reflecting on years of independent journeys, your perspective belongs here. Read at your own pace, sit with the questions, and share a reflection when you are ready.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ '/about/contribute/' | relative_url }}" class="btn btn-primary">Share Your Perspective</a>
+      <a href="{{ '/about/philosophy/' | relative_url }}" class="btn btn-secondary">Read Our Philosophy</a>
+    </div>
+  </div>
+</section>

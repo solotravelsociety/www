@@ -1,0 +1,49 @@
+---
+layout: default
+title: "Themes & Realities"
+description: "Editorial hubs exploring the emotional, psychological, and personal realities of traveling alone: loneliness, confidence, independence, fear, freedom, and returning home."
+permalink: /themes/
+---
+<header class="page-header">
+  <div class="container container-reading">
+    <p class="eyebrow">Conceptual Editorial Hubs</p>
+    <h1 class="page-title">Themes &amp; Realities</h1>
+    <p class="page-lead">
+      Solo travel is rarely defined by geography alone. Beneath every itinerary lies an emotional and psychological landscape that repeats across borders, ages, and seasons of life.
+    </p>
+  </div>
+</header>
+
+<section class="section-content">
+  <div class="container container-reading prose">
+    <p>
+      Most travel publications organize their archives by continent, country, or budget. That structure makes sense when you are deciding where to book a train ticket. It makes far less sense when you are trying to understand why a quiet Tuesday evening in an unfamiliar city brought an unexpected wave of clarity—or why stepping off a plane at home felt harder than departing.
+    </p>
+    <p>
+      <strong>Themes &amp; Realities</strong> is our way of organizing the Society around the inner experiences that recur when people travel alone. Each theme is an open editorial hub containing a foundational reflection alongside essays, letters, and community contributions that illuminate different facets of that reality.
+    </p>
+    <p>
+      You might begin with the quiet ache and unexpected companionship of <a href="{{ '/themes/loneliness/' | relative_url }}">Loneliness</a>, or trace how self-trust develops slowly through <a href="{{ '/themes/confidence/' | relative_url }}">Confidence</a> and everyday <a href="{{ '/themes/independence/' | relative_url }}">Independence</a>. For many travelers, the threshold begins with <a href="{{ '/themes/fear/' | relative_url }}">Fear</a>—the hesitation before departure—and opens gradually into the unscripted spaciousness of <a href="{{ '/themes/freedom/' | relative_url }}">Freedom</a>. And nearly every journey eventually confronts the subtle, often overlooked transition of <a href="{{ '/themes/returning-home/' | relative_url }}">Returning Home</a>.
+    </p>
+  </div>
+
+  <div class="container themes-editorial-list">
+    {% assign ordered_themes = site.themes | sort: "order" %}
+    {% for theme in ordered_themes %}
+      {% assign count = site.essays | where_exp: "e", "e.themes contains theme.slug" | size %}
+      <article class="theme-editorial-row">
+        <div class="theme-editorial-main">
+          <h2><a href="{{ theme.url | relative_url }}">{{ theme.title }}</a></h2>
+          <p class="theme-subtitle">{{ theme.subtitle }}</p>
+          <p class="theme-summary">{{ theme.summary }}</p>
+        </div>
+        <div class="theme-editorial-aside">
+          <span class="theme-count">
+            {% if count == 1 %}1 essay gathered{% else %}{{ count }} essays gathered{% endif %}
+          </span>
+          <a href="{{ theme.url | relative_url }}" class="text-link">Enter theme &rarr;</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
